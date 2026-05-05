@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vhlcentral - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .vhl-header {
+            background-color: #000;
+            color: white;
+        }
+        
+        .nav-link {
+            transition: all 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: #003087;
+            border-bottom: 3px solid #003087;
+        }
+        
+        .active-nav {
+            color: #003087;
+            border-bottom: 3px solid #003087;
+        }
+        
+        .card {
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Top Bar -->
+    <header class="vhl-header py-3 px-6 flex items-center justify-between">
+        <div class="flex items-center gap-8">
+            <div class="text-2xl font-bold tracking-tight">vhlcentral</div>
+        </div>
+        
+        <div class="flex items-center gap-6">
+            <button onclick="toggleChat()" class="text-white hover:text-gray-300">
+                <i class="fa-solid fa-comment-dots text-2xl"></i>
+            </button>
+            <div onclick="showProfile()" class="w-9 h-9 bg-white rounded-full flex items-center justify-center cursor-pointer hover:ring-2 hover:ring-blue-400">
+                <i class="fa-solid fa-user text-gray-700 text-xl"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub Header -->
+    <div class="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-6">
+            <div class="flex items-center gap-3">
+                <img src="https://via.placeholder.com/180x70/111827/ffffff?text=Sentieri+Supersite" 
+                     alt="Sentieri" class="h-12 object-contain">
+            </div>
+
+            <div class="flex items-center gap-2 bg-gray-100 rounded-full px-5 py-2 text-sm font-medium border border-gray-300">
+                MLIT 102-03 Spring 2026
+            </div>
+        </div>
+
+        <div class="flex items-center gap-8 text-sm font-medium">
+            <a href="#" onclick="navigateTo('dashboard'); return false" id="nav-dashboard" 
+               class="nav-link active-nav px-4 py-2 text-gray-700">Dashboard</a>
+            <a href="#" onclick="navigateTo('grades'); return false" id="nav-grades"
+               class="nav-link px-4 py-2 text-gray-700">Grades</a>
+            <a href="#" onclick="navigateTo('tools'); return false" id="nav-tools"
+               class="nav-link px-4 py-2 text-gray-700">Tools</a>
+            <a href="#" onclick="navigateTo('communication'); return false" id="nav-communication"
+               class="nav-link px-4 py-2 text-gray-700">Communication</a>
+        </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div id="dashboard-page" class="min-h-screen p-8 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-semibold text-gray-800">Dashboard</h1>
+                <button onclick="showCalendar()" 
+                        class="flex items-center gap-2 px-5 py-2.5 border border-gray-300 rounded-full hover:bg-white">
+                    <i class="fa-solid fa-calendar"></i>
+                    <span class="font-medium">Calendar</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-12 gap-6">
+                <!-- Left Column -->
+                <div class="col-span-12 lg:col-span-7 space-y-6">
+                    <div class="bg-white rounded-xl border border-gray-200 p-6 card">
+                        <h2 class="text-xl font-semibold mb-4">Assignments</h2>
+                        <div class="text-gray-600 py-12 text-center border border-dashed border-gray-300 rounded-xl">
+                            You have no assignments.
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl border border-gray-200 p-6 card">
+                        <h2 class="text-xl font-semibold mb-4">Table of Contents</h2>
+                        <div class="border border-dashed border-gray-300 rounded-xl p-12 text-center text-gray-500">
+                            Activities
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-span-12 lg:col-span-5 space-y-6">
+                    <!-- Notifications -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6 card">
+                        <h2 class="text-xl font-semibold mb-4">Notification Center</h2>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="font-medium text-blue-700">System Notifications (0)</div>
+                                <div class="text-sm text-gray-500 mt-1">No notifications</div>
+                            </div>
+                            <div>
+                                <div class="font-medium text-blue-700">Instructor Announcements (0)</div>
+                                <div class="text-sm text-gray-500 mt-1">No announcements</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grades -->
+                    <div class="bg-white rounded-xl border border-gray-200 p-6 card">
+                        <h2 class="text-xl font-semibold mb-5">Grades</h2>
+                        <div class="flex items-baseline gap-3">
+                            <div class="text-6xl font-bold text-blue-700">88.1</div>
+                            <div>
+                                <div class="text-2xl text-blue-700 font-medium">%</div>
+                                <div class="text-xs uppercase tracking-widest text-gray-500">Cumulative</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 pt-6 border-t">
+                            <div class="flex justify-between items-center">
+                                <div class="text-gray-600">Assignments completed</div>
+                                <div class="text-2xl font-semibold">260/262</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECOND PAGE -->
+    <div id="portal-page" class="hidden min-h-screen bg-gray-50 p-8">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-4xl font-semibold mb-2">Hello, Emma. Let's get started.</h1>
+            
+            <div class="flex items-center gap-4 mb-8">
+                <div class="bg-white border border-gray-300 rounded-full px-5 py-2 flex items-center gap-2">
+                    <i class="fa-solid fa-school"></i>
+                    <span>Saint Mary's College-IN</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden card">
+                    <div class="flex">
+                        <div class="w-2/5 bg-gray-200">
+                            <img src="https://via.placeholder.com/400x280/1a1a2e/ffffff?text=Sentieri" 
+                                 alt="Sentieri" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6 flex-1">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-4xl font-bold">Sentieri</span>
+                                    <span class="block text-sm text-gray-500">4th Edition</span>
+                                </div>
+                                <span class="bg-gray-200 text-xs px-3 py-1 rounded-full">Closed</span>
+                            </div>
+                            <div class="mt-3 text-lg">Attraverso L'Italia Contemporanea</div>
+                            <div class="mt-6 text-sm">MLIT 102-03 Spring 2026</div>
+                            <div class="text-sm text-gray-500">Demetrio Yocum</div>
+                            
+                            <button class="mt-10 w-full py-3 border border-gray-400 rounded-full text-sm font-medium hover:bg-gray-50">
+                                Access Content
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl overflow-hidden card">
+                        <img src="https://picsum.photos/id/1015/800/300" alt="" class="w-full h-48 object-cover">
+                        <div class="p-5">
+                            <div class="text-sm text-gray-500">Article</div>
+                            <div class="font-medium">15 Facts About the Great Wall of China</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profile-modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+        <div class="bg-white rounded-2xl w-full max-w-md mx-4 p-8 text-center">
+            <div class="w-24 h-24 mx-auto bg-gray-200 rounded-full flex items-center justify-center mb-6">
+                <i class="fa-solid fa-user text-5xl text-gray-600"></i>
+            </div>
+            <h2 class="text-2xl font-semibold">Emma Hann</h2>
+            <p class="text-gray-500 mt-1">emhann2@gmail.com</p>
+            
+            <div class="mt-8 space-y-3">
+                <button onclick="hideProfile()" class="w-full py-3 border border-gray-300 rounded-xl hover:bg-gray-50">
+                    View Profile
+                </button>
+                <button onclick="hideProfile()" class="w-full py-3 text-red-600 hover:bg-red-50 rounded-xl">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function navigateTo(page) {
+            document.getElementById('dashboard-page').classList.add('hidden');
+            document.getElementById('portal-page').classList.add('hidden');
+            
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active-nav'));
+            
+            if (page === 'dashboard') {
+                document.getElementById('dashboard-page').classList.remove('hidden');
+                document.getElementById('nav-dashboard').classList.add('active-nav');
+            } else {
+                document.getElementById('portal-page').classList.remove('hidden');
+                if (page === 'grades') document.getElementById('nav-grades').classList.add('active-nav');
+                if (page === 'tools') document.getElementById('nav-tools').classList.add('active-nav');
+                if (page === 'communication') document.getElementById('nav-communication').classList.add('active-nav');
+            }
+        }
+
+        function showProfile() {
+            document.getElementById('profile-modal').classList.remove('hidden');
+        }
+
+        function hideProfile() {
+            document.getElementById('profile-modal').classList.add('hidden');
+        }
+
+        function toggleChat() {
+            alert("Chat window would open here.");
+        }
+
+        function showCalendar() {
+            alert("Calendar would open here.");
+        }
+    </script>
+</body>
+</html>
